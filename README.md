@@ -2,7 +2,7 @@
 
 [Peakron](https://peakron.net/) is an AI-powered funscript generator, editor, and player for 2D and VR videos, supporting local and cloud processing, single-axis and 6-axis motion, and synchronized device playback.
 
-**[Download Peakron](https://peakron.net/downloads)** · [GitHub releases and release notes](https://github.com/Peakron/downloads/releases)
+**[Download Peakron from the official website](https://peakron.net/downloads?utm_source=github&utm_medium=referral&utm_campaign=peakron_desktop&utm_content=downloads)** · [Latest GitHub release](https://github.com/Peakron/downloads/releases/latest) · [All release notes](https://github.com/Peakron/downloads/releases)
 
 ## Choose your installer
 
@@ -14,10 +14,16 @@
 
 ## Download from GitHub
 
-1. Open [Releases](https://github.com/Peakron/downloads/releases). Choose **Latest** for everyday use or select an earlier version to read its release notes.
-2. Check the system requirements for that version, then expand **Assets**.
-3. Download the file that matches your platform. Skip the **Source code** archives. They contain the files in this repository, which do not include the Peakron app.
+Open the [latest release](https://github.com/Peakron/downloads/releases/latest) and expand **Assets**. Choose the installer for your platform from the table above. For an integrity check, compare its SHA-256 hash with the matching line in `SHA256SUMS.txt`.
 
-## Get started
+The **Source code** archives contain repository files. Older releases may contain only the original release notes and a link to the current download.
 
-Follow the [Peakron guides](https://github.com/Peakron/guides) to generate your first funscript, sync it with a video, or connect a device. For installation help, visit [Peakron Support](https://peakron.net/support).
+To get notified about future versions, choose **Watch → Custom → Releases** on this repository.
+
+## After installation
+
+- [Generate your first funscript from a 2D or VR video](https://github.com/Peakron/guides/blob/main/generate-first-script.md)
+- [Open an existing script with its video](https://github.com/Peakron/guides/blob/main/match-manage-scripts.md)
+- [Set up synchronized playback](https://github.com/Peakron/guides/blob/main/play-video-with-script.md)
+
+[Explore Peakron](https://github.com/Peakron/peakron) · [Device compatibility](https://peakron.net/devices) · [Installation help](https://peakron.net/support)
