@@ -1,0 +1,51 @@
+name: Sync Peakron desktop releases
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      verify_only:
+        description: Verify downloads without publishing
+        type: boolean
+        default: true
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/sync.yml', 'sync/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-sync-${{ github.event_name == 'pull_request' && github.run_id || 'stable' }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: /usr/bin/python3 -m unittest discover -s sync -v
+      - name: Verify catalog, notes and GitHub assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: /usr/bin/python3 sync/stable.py --verify
+
+  publish:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.verify_only))
+    needs: verify
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Publish verified stable installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: /usr/bin/python3 sync/stable.py --publish
