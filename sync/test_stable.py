@@ -66,6 +66,8 @@ class SyncTest(unittest.TestCase):
     def test_publish_then_repeat(self):
         stable.sync(self.folder, True)
         self.assertIn("Fixed playback.", self.latest["body"])
+        self.assertIn("[Download Peakron](https://peakron.net/downloads)", self.latest["body"])
+        self.assertNotIn("utm_", self.latest["body"])
         self.assertIn(stable.CHECKSUMS, self.uploads)
         stable.sync(self.folder, True)
         self.assertEqual(len(self.uploads), 4)

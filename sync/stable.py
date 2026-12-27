@@ -80,8 +80,7 @@ def notes(version, assets):
     bullets = "\n".join("- " + re.sub(r"([\\*_#<>\[\]\x60~@])", r"\\\1", line.strip())
                         for line in text.splitlines() if line.strip())
     return (f"{MARK}\nReleased on {published}.\n\n### What's changed\n\n{bullets}\n\n"
-            "[Download Peakron](https://peakron.net/downloads?utm_source=github"
-            "&utm_medium=referral&utm_campaign=peakron_desktop&utm_content=release)\n")
+            "[Download Peakron](https://peakron.net/downloads)")
 
 
 def expected(assets, folder):
@@ -132,7 +131,7 @@ def sync(folder, publish):
     releases = api("releases?per_page=100")
     draft = next((r for r in releases if r["tag_name"] == tag), None)
     if draft:
-        require(draft["draft"] and draft["body"] == body and not draft["prerelease"]
+        require(draft["draft"] and draft["body"].replace("\r\n", "\n") == body and not draft["prerelease"]
                 and draft["author"]["login"] == "github-actions[bot]",
                 "Existing release or unrelated draft. Inspect manually.")
     else:
@@ -143,7 +142,7 @@ def sync(folder, publish):
     for name in missing(draft, hashes):
         gh("release", "upload", tag, str(folder / name), "--repo", REPO)
     uploaded = api(endpoint)
-    require(uploaded["draft"] and uploaded["body"] == body and len(uploaded["assets"]) == 4
+    require(uploaded["draft"] and uploaded["body"].replace("\r\n", "\n") == body and len(uploaded["assets"]) == 4
             and not missing(uploaded, hashes), "Unexpected draft contents")
     require(catalog() == (version, assets) and api("releases/latest")["id"] == latest["id"],
             "A newer release appeared during upload")
