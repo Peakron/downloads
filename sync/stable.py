@@ -38,7 +38,7 @@ def fetch(url, path=None):
             "--max-time", "480", "--proto", "=https", "--max-filesize",
             "2000000000" if path else "1048576"]
     if path:
-        args.extend(["-o", str(path)])
+        args.extend(["--http1.1", "--retry-all-errors", "-o", str(path)])
     return subprocess.check_output([*args, url])
 
 
