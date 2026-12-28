@@ -1,6 +1,6 @@
 # Peakron Downloads
 
-Download [Peakron](https://peakron.net/) for Windows, macOS or Linux to generate, edit and play funscripts for 2D and VR videos. Each release lists what changed.
+Download [Peakron](https://peakron.net/) for Windows, macOS or Linux. Automatically generate funscripts from 2D and VR videos, edit the motion and play it in sync with your device.
 
 **[Download Peakron from the official website](https://peakron.net/downloads?utm_source=github&utm_medium=referral&utm_campaign=peakron_desktop&utm_content=downloads)** · [Latest GitHub release](https://github.com/Peakron/downloads/releases/latest) · [All release notes](https://github.com/Peakron/downloads/releases)
 
@@ -22,7 +22,7 @@ To get notified about future versions, choose **Watch → Custom → Releases** 
 
 ## After installation
 
-- [Generate your first funscript from a 2D or VR video](https://github.com/Peakron/guides/blob/main/generate-first-script.md)
+- [Automatically generate your first funscript from a 2D or VR video](https://github.com/Peakron/guides/blob/main/generate-first-script.md)
 - [Open an existing script with its video](https://github.com/Peakron/guides/blob/main/match-manage-scripts.md)
 - [Set up synchronized playback](https://github.com/Peakron/guides/blob/main/play-video-with-script.md)
 
