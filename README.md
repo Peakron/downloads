@@ -1,6 +1,6 @@
 # Peakron Downloads
 
-Download [Peakron](https://peakron.net/) for Windows, macOS or Linux. Automatically generate funscripts from 2D and VR videos, edit the motion and play it in sync with your device.
+Download [Peakron](https://peakron.net/), an AI funscript generator, editor and player for Windows, macOS and Linux. Automatically generate funscripts from 2D and VR videos, edit the motion and sync playback with your device.
 
 **[Download Peakron from the official website](https://peakron.net/downloads?utm_source=github&utm_medium=referral&utm_campaign=peakron_desktop&utm_content=downloads)** · [Latest GitHub release](https://github.com/Peakron/downloads/releases/latest) · [All release notes](https://github.com/Peakron/downloads/releases)
 
